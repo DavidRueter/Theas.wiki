@@ -2,8 +2,8 @@
 
 1. [Overview](Overview)
 
-1. [Getting Started](GettingStarted)
+1. [Getting Started](Getting Started)
 
-1. [Note on Name](NoteOnName)
+1. [Note on Name](Note on Name)
 
 1. [Architecture](Architecture)
