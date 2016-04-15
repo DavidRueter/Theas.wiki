@@ -1,6 +1,6 @@
 **What is Theas? (for the impatient)**
 
-Theas is basically a turn-key web application server and development environment.  Theas is a server-side web application framework that provides:
+Theas is basically a turn-key web application server and development platform for building database-driven web applications.  Theas is a server-side web application framework that provides:
 
 1. turnkey performance and security-aware embedded web server
 1. extensions to Jinja2 templating via custom filters
