@@ -7,3 +7,5 @@
 1. [Note on Name](Note on Name)
 
 1. [Architecture](Architecture)
+
+1. [Using Theas](Using Theas)
