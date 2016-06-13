@@ -6,13 +6,13 @@ Requests for all other URLs are routed to the general ThHandler class.  ThHandle
 
 ### Lifecycle of an HTTP GET:
 
-1. If applicable, call OnBefore
+1. If applicable, call [OnBefore](Custom Python Code)
 1. Look for requested resource in cached (without getting a session), and serve it up if possible
 1. Obtain a session
 1. Retrieve requested resource
 1. If resource requires authentication and the session is not logged in:  attempt auto-login based on user cookie.  If still not logged in, return the login screen
 1. If authentication is not needed (either resource does not require, or session is already logged in): Render the template if applicable, or, if not a template, return the resource
-1. If applicable, call OnAfter
+1. If applicable, call [OnAfter](Custom Python Code)
 1. Return the result
 
 
