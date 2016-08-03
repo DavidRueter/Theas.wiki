@@ -38,7 +38,7 @@ Theas uses the Jinja2 scripting engine.  Jinja2 "filters" are functions that the
   * **theasHidden** will output a general HTML hidden form field, where the field name will be whatever is specified in the name="someName" parameter, and the default value is the string that precedes the pipe character.
     * _th:NextPage_ indicates the next page to redirect to after the post.  Note that this must be present, otherwise Theas will simply redirect to the current page after the post has been processed.  Even if re-displaying the current page is desired, it is best to include {{ "__th"|theasHidden(name="th:NextPage") }}  It is possible to change the value of this field in Javascript by calling th.get('th:NextPage', 'myNextPage'), **_however_** this call will have no effect unless the form field was first actually declared by including a call to the theasHidden(name="th:NextPage")
 
-** All Filters **
+**All Filters**
 
   * _theasSessionToken_ Outputs a hidden field containing the session token for this user session
   * _theasXSRF_ Outputs a hidden field containing the XSRF data needed to validate the page to prevent XSRF attacks
