@@ -38,7 +38,20 @@ Theas uses the Jinja2 scripting engine.  Jinja2 "filters" are functions that the
   * **theasHidden** will output a general HTML hidden form field, where the field name will be whatever is specified in the name="someName" parameter, and the default value is the string that precedes the pipe character.
     * _th:NextPage_ indicates the next page to redirect to after the post.  Note that this must be present, otherwise Theas will simply redirect to the current page after the post has been processed.  Even if re-displaying the current page is desired, it is best to include {{ "__th"|theasHidden(name="th:NextPage") }}  It is possible to change the value of this field in Javascript by calling th.get('th:NextPage', 'myNextPage'), **_however_** this call will have no effect unless the form field was first actually declared by including a call to the theasHidden(name="th:NextPage")
 
+** All Filters **
 
+  * _theasSessionToken_ Outputs a hidden field containing the session token for this user session
+  * _theasXSRF_ Outputs a hidden field containing the XSRF data needed to validate the page to prevent XSRF attacks
+  * _theasHidden_ Outputs a hidden field and declares a Theas control with this same name
+  * _theasInput_ Outputs an HTML input field and declares a Theas control with this same name
+  * _theasRadio_ Outputs an HTML radio field and declares a Theas control with this same name
+  * _theasSelect_ Outputs an HTML select field and declares a Theas control with this same name
+  * _theasCheckbox_ Outputs an HTML checkbox field and declares a Theas control with this same name
+  * _theasEcho_ Outputs the specified HTML string if the specified paramters match the required criteria
+  * _friendlydate_ formats a date value into a string, formatted for display to the user
 
+If a global constant ALLOW_UNSAFE_FUNCTIONS is set to true (see theas.py), Theas can also support the following filters:
 
+  * _theasDefineFunctions_ Allows inclusion of arbitrary Python source code within the HTML template to define new functions.  Obviously this can be very dangerous:  Only enable ALLOW_UNSAFE_FUNCTIONS if you are sure that your HTML templates are secure.
+  * _theasDefineFilter_ Defines new Jinja2 custom filters that can be used later in this session (either later in this same HTML template, or in future HTML templates)
 
