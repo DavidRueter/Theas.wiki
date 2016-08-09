@@ -1,3 +1,4 @@
+### Routing of HTTP Requests
 As the Tornado HTTP server is started, mappings between regular expressions for matching URLs and the corresponding handler are established for URL patterns.
 
 The following URL patterns have special meaning for Theas, and are handled by specific handlers:  /login, /logout, /back, /purgecache, /async, /attach
@@ -8,14 +9,33 @@ Requests for all other URLs are routed to the general ThHandler class.  ThHandle
 
 1. If applicable, call [OnBefore](Custom Python Code)
 1. Look for requested resource in cached (without getting a session), and serve it up if possible
-1. Obtain a session
-1. Retrieve requested resource
-1. If resource requires authentication and the session is not logged in:  attempt auto-login based on user cookie.  If still not logged in, return the login screen
-1. If authentication is not needed (either resource does not require, or session is already logged in): Render the template if applicable, or, if not a template, return the resource
+1. If request was not handled by a cached resource, obtain a session See: wait_for_session()
+  1. If a session token was provided (in a cookie or other), retrieve the specified session from the global list of sessions
+  1. Else create a new session:
+    1. Generate a new session_token GUID
+    1. Store session_token in Theas parameter theas:th:ST
+  1. Lock the session for exclusive use
+  1. Store session_token in cookie if needed
+  1. See if a User Token exists in a cookie--if so, authenticate with that
+
+1. See if specific page (i.e. resource code) was provided:
+  1.  If resource code is provided, use what was provided.  (If resource code is invalid, return 404 error.)
+  1.  If resource code not provided and user is not logged in, use the DEFAULT_RESOURCE_CODE
+  1.  If resource code is not provided and user is logged in, use None and let the GetSysWebResources stored procedure select an appropriate resource code
+
+1. Retrieve the requested resource  See: G_cached_resources.get_resource (which in turn calls GetSysWebResources stored procedure)
+ 
+1. If a database connection does not exist, create a new database connection (dedicated to the user's session)
+  1. If LOGIN_AUTO_USER_TOKEN is set, authenticate as that default user
+  1. If LOGIN_AUTO_USER_TOKEN is not set, the session will be established, but the user is not yet logged in
+  1. Note that creation of the database connection is deferred until needed by a stored procedure call or to process an uploaded file
+
+1. If resource requires authentication and the user is not logged in, return the login screen in lieu of the resource using LOGIN_RESOURCE_CODE as the login screen template
+
+1. Else, if authentication is not needed (either resource does not require, or session is already logged in): Render the template if applicable, or, if not a template, return the resource
+
 1. If applicable, call [OnAfter](Custom Python Code)
+
 1. Return the result
 
 
-
-
-A request (HTTP GET or HTTP POST) is submitted by the browser, and is received by Theas Server using the Tornado library.
