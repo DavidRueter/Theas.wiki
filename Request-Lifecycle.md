@@ -38,4 +38,18 @@ Requests for all other URLs are routed to the general ThHandler class.  ThHandle
 
 1. Return the result
 
+### Lifecycle of an HTTP POST
+
+1. Get a session  See: wait_for_session()
+1. Process form and query string parameters to store in Theas parameters as appropriate
+1. Handle doHistoryGoBack as needed
+1. Look for Theas parameter th:CurrentPage to determine what page served up the form that is being posted
+up what the current page (prior to receiving the POST request).  This resource will be used to determine what APIStoredProc will be used for processing the submitted form.  (This may be different than the resource being requested.)
+1. Look for special Theas parameter th:PerformUpdate
+  1. If set, call the APIStoredProc of the resource specified by th:CurrentPage
+  1. Perform redirect to desired NewPage (i.e. Post-Redirect-Get / PRG pattern)
+1. If applicable, call [OnBefore](Custom Python Code)
+1. Call APIStoredProc of the new page's resource to get data
+1. Render the new page from template and data
+1. If applicable, call [OnAfter](Custom Python Code)
 
