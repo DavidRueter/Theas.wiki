@@ -7,7 +7,7 @@ Requests for all other URLs are routed to the general ThHandler class.  ThHandle
 
 ### Lifecycle of an HTTP GET:
 
-1. If applicable, call [OnBefore](Custom Python Code)
+1. If applicable, call [OnBefore](Custom Python Code) to execute custom Python code.  (rarely used)
 1. Look for requested resource in cached (without getting a session), and serve it up if possible
 1. If request was not handled by a cached resource, obtain a session See: wait_for_session()
   1. If a session token was provided (in a cookie or other), retrieve the specified session from the global list of sessions
@@ -34,7 +34,7 @@ Requests for all other URLs are routed to the general ThHandler class.  ThHandle
 
 1. Else, if authentication is not needed (either resource does not require, or session is already logged in): Render the template if applicable, or, if not a template, return the resource
 
-1. If applicable, call [OnAfter](Custom Python Code)
+1. If applicable, call [OnAfter](Custom Python Code) (rarely used)
 
 1. Return the result
 
@@ -48,8 +48,8 @@ up what the current page (prior to receiving the POST request).  This resource w
 1. Look for special Theas parameter th:PerformUpdate
   1. If set, call the APIStoredProc of the resource specified by th:CurrentPage
   1. Perform redirect to desired NewPage (i.e. Post-Redirect-Get / PRG pattern)
-1. If applicable, call [OnBefore](Custom Python Code)
+1. If applicable, call [OnBefore](Custom Python Code) (rarely used)
 1. Call APIStoredProc of the new page's resource to get data
 1. Render the new page from template and data
-1. If applicable, call [OnAfter](Custom Python Code)
+1. If applicable, call [OnAfter](Custom Python Code) (rarely used)
 
