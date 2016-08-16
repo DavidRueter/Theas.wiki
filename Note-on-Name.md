@@ -1,6 +1,6 @@
 **Note on Name**
 
-Why is this project named “Theas”?
+Why is this project named “Theas”?  Theas is the Greek work for "goddess".
 
 According to the Jinja2 documentation at http://jinja.pocoo.org/docs/dev/faq/#why-is-it-called-jinja:
 > The name Jinja was chosen because it’s the name of a Japanese temple and temple and template share a similar pronunciation.
