@@ -1,3 +1,7 @@
+Theas is designed to work with Microsoft SQL (version 2008R2 or later).  More specifically, Theas was designed with the MSSQL-based OpsStream (http://opsstream.com) business process execution system in mind--but Theas can be run with or without OpsStream.
+
+Theoretically, Theas can work with any database environment of your choosing with only minor modification.
+
 Theas directly calls 7 required stored procedures:
 
 1. theas.spInitSession
