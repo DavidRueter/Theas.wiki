@@ -20,6 +20,7 @@ One of the major benefits of Theas is that it seamlessly synchronizes data betwe
   1.  These can update Theas control values in-memory at the web server
   1.  Async responses can contain updated values that are automatically updated locally in the DOM
   1.  Example:
+
 `th.sendAsync('doSomething', e, '', function (dataReceived) {
   if (dataReceived) {
       th.updateAll(dataReceived);
