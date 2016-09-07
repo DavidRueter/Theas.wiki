@@ -22,7 +22,11 @@ One of the major benefits of Theas is that it seamlessly synchronizes data betwe
   1.  Example:
 
 `th.sendAsync('doSomething', e, '', function (dataReceived) {
+
   if (dataReceived) {
+
       th.updateAll(dataReceived);
+
   }
+
 });`
