@@ -5,3 +5,5 @@
 [UX Flow](UX Flow)
 
 [Page Lifecycle](Page Lifecycle)
+
+[Theas Controls](Theas Controls)
