@@ -29,7 +29,7 @@ th.sendAsync('doSomething', e, '', function (dataReceived) {
 });
 ```
 
-## URL-Encoding (aka Escaping
+## URL-Encoding (aka Escaping)
 * Note that in-memory at the web server, values are stored natively (are not URL-encoded or escaped).
 
 * When Theas control values are retrieved to be passed to a SQL stored procedure, they are automatically URL-encoded.  It is up to the stored procedure to decode these as appropriate.
