@@ -28,3 +28,14 @@ th.sendAsync('doSomething', e, '', function (dataReceived) {
   }
 });
 ```
+
+## URL-Encoding (aka Escaping
+* Note that in-memory at the web server, values are stored natively (are not URL-encoded or escaped).
+
+* When Theas control values are retrieved to be passed to a SQL stored procedure, they are automatically URL-encoded.  It is up to the stored procedure to decode these as appropriate.
+
+* When a SQL stored procedure returns a string containing updated Theas control values, these should be URL-encoded.  Theas will attempt to decode any such values prior to updating in-memory at the web server.
+
+* When a Theas custom Jinja filter is used to retrieve control values, the values are automatically URL-encoded.
+
+* When Theas control values are directly accessed in a template using the `{{ data._Theas.theasParams['MyControl'] }}` syntax, the values are NOT automatically URL-encoded.  It is up to the HTML template author to handle these properly.
