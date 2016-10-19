@@ -9,3 +9,5 @@
 [Error Handling](Error Handling)
 
 [Client-side Javascript](Client-side Javascript)
+
+[Controlling Navigation](Controlling Navigation)
