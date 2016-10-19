@@ -6,7 +6,7 @@
 
 [Request Lifecycle](Request Lifecycle)
 
-[ErrorHandling](Error Handling)
+[Error Handling](ErrorHandling)
 
 [Client-side Javascript](Client-side Javascript)
 
