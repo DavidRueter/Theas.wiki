@@ -21,13 +21,12 @@ Theas forms are normal HTML forms with normal HTML controls, but there are a few
 Theas uses the Jinja2 scripting engine.  Jinja2 "filters" are functions that the templating engine can execute.  Theas introduces a number of custom filters to simplify working with session state and HTML form fields.
 
 1.  In your HTML form, always include the following block.  (You can simply copy-and-paste it):
-
                 {{ "__th"|theasSessionToken }}
                 {{ "__th"|theasXSRF }}
-                {{ "subscribeConfirm"|theasHidden(name="th:NextPage") }}
-                {{ "__th"|theasHidden(name="th:doHistoryGoBack") }}
+                {{ "__th"|theasHidden(name="th:NextPage") }}
                 {{ "__th"|theasHidden(name="th:PerformUpdate") }}
-  * The name immediately following the pipe (|) character is the name of the filter.  The string preceding the pipe character is passed into the filter as an argument.  Additional arguments as included in the parentheses after the filter name are also passed in if present.
+
+  * The name immediately following the pipe (|) character is the name of the filter.  The string preceding the pipe character is passed into the filter as an argument.  Additional arguments as included in the parentheses after the filter name are also passed in if present--and these are echoed as attributes out to the HTML tag that is rendered.
 
   * Calling these filters does two things:  First, it declares a Theas control in-memory in the session on the Theas server.  Second, it renders the HTML needed to include an HTML input tag.  In other words, while it is possible to create HTML hidden fields without using the filter, this approach would not declare these controls in the session at the time the page was rendered.  (The controls would be declared in memory on the server upon submit of the page instead of upon render of the page.) 
 
