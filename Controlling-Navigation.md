@@ -4,11 +4,23 @@ Each resource has a unique ResourceCode, as well as the ResourceText (or Resourc
 
 Requests to the Theas server for http://myserver/xxx will result in the resource with a ResourceCode of "xxx" being retrieved and returned to the browser.  In this way, navigation can be accomplished by simply specifying resources as hrefs. such as `<a href="xxx">Click Me</a>`
 
-Sometimes navigation must be controlled programatically.  In these cases, the next page can be set either in client-side javascript code, or in the server-side stored procedure.  If BOTH client-side javascript and server-side stored procedure try to set the next page, the server-side stored procedure will "win" / will override what the client-side javascript requested.
+Sometimes navigation must be controlled programatically.  In these cases, the next page can be set either in client-side javascript code, or in the server-side stored procedure.
 
-The next page can be indicated in client-side code by setting th:NextPage to the desired ResourceCode.  For example:
+The next page can be indicated in client-side code by setting th:NextPage to the desired ResourceCode.  For example, in javascript:
     th.get('th:NextPage', 'yyy')
 would request http://myserver/yyy
+
+The SQL stored procedure may also update th:NextPage (by returning a column Theas params in a resultest named "general" in the resource record.
+
+The latest value of th:NextPage will be used.  For example, if BOTH client-side javascript and server-side stored procedure try to set the next page, the server-side stored procedure will "win" / will override what the client-side javascript requested, because the stored procedure is executed after the javascript.
+
+In addition to th:NextPage, the stored procedure may also return RedirURL. Doing so would cause a 302 redirect to this URL to be issued (ignoring any value in th:NextPage).
+
+The basic sequence of execution affecting th:NextPage is:
+
+1. Browser may set th:NextPage via Javascript, such as by including the following in the template: {{ "__th"|theasHidden(name="th:NextPage") }}
+1. If the page is performing an update, the stored procedure processing the update will be executed (i.e. the stored procedure associated with the resource that served the page).  That stored procedure may return RedirURL...which would cause an immediate redirect.  That stored procedure may set the value of th:NextPage.
+1. After processing the update request (if applicable), assuming RedirURL is not set, the resource specified by th:NextPage will be served.
 
 Note that Theas supports the PRG (Post-Redirect-Get) pattern: any time an HTTP post is made (with th:PerformUpdate=1), a redirect will take place to the appropriate URL so that the response can be retrieved with a GET.
 
