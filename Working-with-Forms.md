@@ -47,6 +47,7 @@ Theas uses the Jinja2 scripting engine.  Jinja2 "filters" are functions that the
   * _theasRadio_ Outputs an HTML radio field and declares a Theas control with this same name
   * _theasSelect_ Outputs an HTML select field and declares a Theas control with this same name
   * _theasCheckbox_ Outputs an HTML checkbox field and declares a Theas control with this same name
+  * _theasTextArea Outputs an HTML textarea field and declares a Theas control with this same name
   * _theasEcho_ Outputs the specified HTML string if the specified paramters match the required criteria
   * _friendlydate_ formats a date value into a string, formatted for display to the user
 
