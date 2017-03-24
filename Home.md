@@ -1,4 +1,4 @@
-1. [What is Theas (for the impatient)](What Is Theas)
+1. [What is Theas for the impatient](What Is Theas)
 
 1. [Overview](Overview)
 
