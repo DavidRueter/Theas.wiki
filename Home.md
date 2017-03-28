@@ -1,4 +1,4 @@
-[What is Theas for the impatient](What Is Theas)
+[What is Theas](What Is Theas)
 [Overview](Overview)
 [Getting Started](Getting Started)
 [Note on Name](Note on Name)
