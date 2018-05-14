@@ -3,13 +3,15 @@ Sessions often involve authentication (logging in with a username and password, 
 
 Theas does a number of things to take care of session state management for your applications.
 
-1.  Establishment of a session  When a browser makes a request to Theas, the Theas server first checks for the presence of a SessionToken sent by the browser.  Theas looks for the session token in a request argument named theas:th:ST (either POST or GET).  If it doesn’t find a session token there, Theas then looks in a cookie named theas:th:ST.
+1.  ### **Establishment of a session**
+     When a browser makes a request to Theas, the Theas server first checks for the presence of a SessionToken sent by the browser.  Theas looks for the session token in a request argument named theas:th:ST (either POST or GET).  If it doesn’t find a session token there, Theas then looks in a cookie named theas:th:ST.
 
-If Theas cannot find a SessionToken and a corresponding valid session in memory at the Theas server to go along with it, Theas automatically creates a new session and sends the new SessionToken to the browser along with the rest of the response.
+    If Theas cannot find a SessionToken and a corresponding valid session in memory at the Theas server to go along with it, Theas automatically creates a new session and sends the new SessionToken to the browser along with the rest of the response.
 
-If Theas does find a valid session in memory at the Theas server corresponding to the SessionToken from the browser, Theas retrieves that session and locks it for the duration of the processing of the request.  During this time the server can access built-in Theas information and functionality, the values of Theas controls created by the web application, and a persistent SQL connection dedicated to this session.
+    If Theas does find a valid session in memory at the Theas server corresponding to the SessionToken from the browser, Theas retrieves that session and locks it for the duration of the processing of the request.  During this time the server can access built-in Theas information and functionality, the values of Theas controls created by the web application, and a persistent SQL connection dedicated to this session.
 
-1.	Authentication  There are several ways the developer can use authentication.  It might be that some pages should be viewable by public, non-authenticated users, while some pages might require authentication to view.
+1.	### **Authentication**
+    There are several ways the developer can use authentication.  It might be that some pages should be viewable by public, non-authenticated users, while some pages might require authentication to view.
 
     Each Theas Web Resource (a definition of a page, including HTML template, SQL stored procedure references, and various other settings) may indicate that a page RequiresAuthentication.
 
@@ -26,7 +28,7 @@ If Theas does find a valid session in memory at the Theas server corresponding t
 
     The “remember me” capability is turned off by default, but can be enabled by editing the settings.cfg file:
 
-    remember_user_token = True
+        remember_user_token = True
         #help="Save the user token in a cookie, and automatically log user in on future visits.", type=bool
 
     Separately, there are really two types of resources.  A resource flagged as IsPublic means that the resource data stored in Theas can be directly served up to anyone who requests it, without Theas performing any processing or authentication.  These “public” resources are generally things like javascript libraries, logos, CSS files, and other such things that can be served up directly without processing any templates or performing other processing.  
@@ -40,7 +42,8 @@ If Theas does find a valid session in memory at the Theas server corresponding t
     If IsPublic = true and RenderJinjaTemplate = true, the IsPublic = true flag would take priority, and the resource would be served up directly without template processing occurring.  This combination has no useful purpose.  To avoid confusion, RenderJinjaTemplate never be set to true if IsPublic is set to true.  There is no way to render a jinja template for a public resource.  (But you can render a Jinja template for a non-authenticated user.)
  
 
-1. SQL Connection management  Theas works with Microsoft SQL Server.  Resources are stored in the database, and many resource records contain references to stored procedures that are executed when processing requests for these resources.
+1. ### **SQL Connection management**
+    Theas works with Microsoft SQL Server.  Resources are stored in the database, and many resource records contain references to stored procedures that are executed when processing requests for these resources.
 
     Most web servers that interact with a SQL database will establish a SQL connection when a request is received from the browser.  When the response is sent, the SQL connection is either closed, or is returned to a pool of idle connections that can be used for a future request.
 
@@ -48,7 +51,8 @@ If Theas does find a valid session in memory at the Theas server corresponding t
 
     This approach of session-centric SQL connection management provides the benefits of connection pooling (i.e. reusing a SQL connection for multiple requests), but additionally provides the benefit of being able to easily manage session state in SQL:  information stored in the SQL connection (such as CONTEXT_INFO) is available to each SQL call made.  This provides a way for SQL to securely know the authenticated user on each call, without having to have the web server pass in this information with each call.
 
-1. Theas Controls (aka Theas Params)  Theas provides a simple way to set server-side session-scoped variables.  This can be done from  a SQL stored procedure, a tag in an HTML template, a JavaScript call, or an HTTP form post.
+1. ### **Theas Controls (aka Theas Params)**
+    Theas provides a simple way to set server-side session-scoped variables.  This can be done from  a SQL stored procedure, a tag in an HTML template, a JavaScript call, or an HTTP form post.
 
     When defined using a template tag, these session-scoped variables are called Theas Controls, because the tag instructs the templating engine to actually render HTML elements that retrieve and/or update these variables.  Internally within the Theas server source code itself and within stored procedures called by Theas, these variables are called Theas Params.  (In other words Theas Controls and Theas Params really refer to the same thing:  a set of session-scoped variables.  This documentation will refer to these as Theas Params.)
 
@@ -61,10 +65,11 @@ If Theas does find a valid session in memory at the Theas server corresponding t
     Theas Params can be created in any of the following ways:
 
     *	Using a special filter command inside an HTML template processed by Theas
-{{ "__th"|theasInput(name="theas:Test1", class="form-control", placeholder="just a test field", id="test1", size="10", maxlength="25") }}
+        {{ "__th"|theasInput(name="theas:Test1", class="form-control", placeholder="just a test field", id="test1", size="10", maxlength="25") }}
     *	Make a javascript call to th.get()
     *	Manually create an HTML form field where the name starts with ‘theas:’
     *	Set the parameter value from a SQL stored procedure and return as part of TheasParams
     *	Have JavaScript make an async call to a Theas resource...in which the SQL stored proc can update the parameter value as above, and in which the async response can automatically have a payload that will automatically update the JavaScript / HTML copies of these parameters.
 
-1. Files / Binary data The Theas server can receive HTTP form posts containing files.  When received, the Theas server automatically inserts the data received into an internal temporary SQL table.  In this way, the Theas resource stored procedures have direct access to both metadata about the file and the actual binary data itself.
+1. ### **Files / Binary data**
+    The Theas server can receive HTTP form posts containing files.  When received, the Theas server automatically inserts the data received into an internal temporary SQL table.  In this way, the Theas resource stored procedures have direct access to both metadata about the file and the actual binary data itself.
