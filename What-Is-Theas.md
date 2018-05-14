@@ -1,6 +1,6 @@
 **What is Theas? (for the impatient)**
 
-Theas is basically a turn-key web application server and development platform for building database-driven web applications.
+Theas is a turn-key web application server and development platform for building database-driven web applications.
 
 You can think of Theas being kind of like Wordpress, but for building web applications (not websites), and providing a built-in web server (not requiring Apache or nginx).
 
@@ -17,4 +17,4 @@ Theas is a server-side web application framework that provides:
 
 Theas does not impose any restrictions on client-side development:  you are free to use whatever tools and frameworks you like.
 
-Theas is built in Python 3.4, using Tornado for the web server, Jinja2 for templating, and pymssql for MS SQL connectivity.
+Theas is built in Python 3.4, using Tornado for the web server, Jinja2 for templating, and pymssql for MS SQL connectivity.  Theas was built to work with Microsoft SQL, and in particular, the SQL-based OpsStream business execution platform, but can be used with other database platforms as well.
