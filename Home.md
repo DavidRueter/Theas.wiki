@@ -1,3 +1,4 @@
+![Theas Logo](https://github.com/DavidRueter/Theas/blob/master/resources/TheasLogo_wTag.jpg)
 
 1. [What is Theas](What-Is-Theas)
 
